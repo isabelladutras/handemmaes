@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia das Mães – Handem</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --burgundy: #7B1D1D;
+  --rose:     #D4625A;
+  --blush:    #F0C4BC;
+  --peach:    #FAE8E3;
+  --cream:    #FDF6F2;
+  --gold:     #C8924A;
+  --dark:     #1A0A08;
+  --white:    #FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:grid;
+  grid-template-rows:1fr auto;
+  position:relative;
+  overflow:hidden;
+}
+
+/* big diagonal rose shape */
+.hero-shape {
+  position:absolute;
+  top:-10%;right:-8%;
+  width:55%;height:120%;
+  background:linear-gradient(160deg,var(--burgundy) 0%,var(--rose) 60%,#E8897F 100%);
+  clip-path:polygon(18% 0%,100% 0%,100% 100%,0% 100%);
+  opacity:.9;
+}
+.hero-shape::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 6% 60px;
+  max-width:1200px;
+  width:100%;
+}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:32px;
+  opacity:0;
+  animation:slideRight .8s .1s forwards;
+}
+.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(64px,10vw,140px);
+  font-weight:900;
+  line-height:.92;
+  color:var(--white);
+  opacity:0;
+  animation:slideRight .9s .25s forwards;
+}
+.hero-title .accent{
+  display:block;
+  color:var(--blush);
+  font-style:italic;
+  font-weight:400;
+}
+.hero-title .outline{
+  display:block;
+  -webkit-text-stroke:2px var(--rose);
+  color:transparent;
+}
+
+.hero-desc{
+  margin-top:36px;
+  max-width:440px;
+  font-size:15px;
+  line-height:1.85;
+  color:rgba(240,196,188,.65);
+  opacity:0;
+  animation:slideRight 1s .45s forwards;
+}
+
+.hero-actions{
+  margin-top:48px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:slideRight 1s .6s forwards;
+}
+
+.btn-hot{
+  background:var(--rose);
+  color:#fff;
+  padding:18px 44px;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:1px;
+  font-weight:500;
+  transition:background .25s,transform .2s,box-shadow .25s;
+  box-shadow:0 8px 32px rgba(212,98,90,.4);
+}
+.btn-hot:hover{background:var(--burgundy);transform:translateY(-3px);box-shadow:0 14px 40px rgba(212,98,90,.5);}
+
+.btn-outline{
+  border:1.5px solid rgba(240,196,188,.35);
+  color:var(--blush);
+  padding:18px 36px;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:1px;
+  transition:border-color .25s,color .25s,transform .2s;
+}
+.btn-outline:hover{border-color:var(--blush);color:#fff;transform:translateY(-3px);}
+
+/* floating stat badges */
+.hero-stats{
+  position:absolute;
+  right:6%;bottom:12%;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  opacity:0;
+  animation:fadeIn 1s .9s forwards;
+}
+.stat-badge{
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:4px;
+  padding:14px 20px;
+  text-align:center;
+  min-width:130px;
+}
+.stat-badge .num{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:700;
+  color:var(--blush);
+  display:block;
+}
+.stat-badge .lbl{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(240,196,188,.5);
+  display:block;
+  margin-top:3px;
+}
+
+.hero-bottom{
+  position:relative;
+  z-index:2;
+  padding:0 6% 40px;
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+.scroll-cue{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(240,196,188,.35);
+}
+.scroll-cue-line{
+  width:60px;height:1px;
+  background:linear-gradient(to right,rgba(212,98,90,.6),transparent);
+  animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes slideRight{from{opacity:0;transform:translateX(-32px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── GIFT SECTION ── */
+.gift-section{
+  background:var(--dark);
+  padding:0 0 100px;
+  position:relative;
+}
+
+/* diagonal top edge */
+.gift-section::before{
+  content:'';
+  display:block;
+  height:80px;
+  background:var(--cream);
+  clip-path:polygon(0 0,100% 0,100% 0,0 100%);
+}
+
+.gift-header{
+  text-align:center;
+  padding:60px 24px 16px;
+  position:relative;
+}
+
+.gift-tag{
+  display:inline-block;
+  background:var(--rose);
+  color:#fff;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  padding:8px 22px;
+  border-radius:2px;
+  margin-bottom:28px;
+}
+
+.gift-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,7vw,80px);
+  font-weight:700;
+  color:var(--white);
+  line-height:1;
+}
+.gift-header h2 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--blush);
+  display:block;
+}
+.gift-header p{
+  margin-top:20px;
+  font-size:14px;
+  color:rgba(240,196,188,.5);
+  max-width:460px;
+  margin-left:auto;margin-right:auto;
+  line-height:1.9;
+}
+
+/* countdown */
+.countdown-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin:32px auto 0;
+  background:rgba(212,98,90,.12);
+  border:1px solid rgba(212,98,90,.25);
+  border-radius:3px;
+  padding:14px 28px;
+  width:fit-content;
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--blush);
+}
+.countdown-bar strong{color:var(--rose);font-size:14px;}
+.countdown-dot{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* CARDS GRID */
+.gift-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  max-width:1100px;
+  margin:56px auto 0;
+  padding:0 24px;
+}
+
+@media(max-width:860px){.gift-grid{grid-template-columns:1fr;max-width:480px;gap:16px;}}
+
+.gc{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  transition:transform .35s,z-index 0s;
+  cursor:default;
+}
+.gc:hover{transform:scale(1.02);z-index:10;}
+
+/* card top band */
+.gc-band{
+  padding:44px 36px 36px;
+  position:relative;
+  overflow:hidden;
+}
+.gc.tier1 .gc-band{background:linear-gradient(145deg,#F0C4BC,#E8A89E);}
+.gc.tier2 .gc-band{background:linear-gradient(145deg,var(--rose),#B84E47);} 
+.gc.tier3 .gc-band{background:linear-gradient(145deg,#1A0A08,#3A1510);}
+
+/* decorative circle */
+.gc-band::after{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:150px;height:150px;
+  border-radius:50%;
+  opacity:.12;
+}
+.gc.tier1 .gc-band::after{background:var(--burgundy);}
+.gc.tier2 .gc-band::after{background:#fff;}
+.gc.tier3 .gc-band::after{background:var(--gold);}
+
+.gc-num{
+  font-family:'Playfair Display',serif;
+  font-size:72px;
+  font-weight:900;
+  line-height:1;
+  opacity:.18;
+  position:absolute;
+  bottom:-10px;right:24px;
+}
+.gc.tier1 .gc-num{color:var(--burgundy);}
+.gc.tier2 .gc-num{color:#fff;}
+.gc.tier3 .gc-num{color:var(--gold);}
+
+.gc-badge{
+  display:inline-block;
+  font-size:9px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:2px;
+  margin-bottom:20px;
+  font-weight:500;
+}
+.gc.tier1 .gc-badge{background:rgba(123,29,29,.15);color:var(--burgundy);}
+.gc.tier2 .gc-badge{background:rgba(255,255,255,.2);color:#fff;}
+.gc.tier3 .gc-badge{background:rgba(200,146,74,.2);color:var(--gold);}
+
+.gc-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,3vw,34px);
+  font-weight:700;
+  line-height:1.05;
+}
+.gc.tier1 .gc-name{color:var(--dark);}
+.gc.tier2 .gc-name{color:#fff;}
+.gc.tier3 .gc-name{color:var(--blush);}
+
+.gc-tagline{
+  font-size:13px;
+  margin-top:6px;
+  font-style:italic;
+  font-family:'Playfair Display',serif;
+  opacity:.7;
+}
+.gc.tier1 .gc-tagline{color:var(--burgundy);}
+.gc.tier2 .gc-tagline{color:rgba(255,255,255,.85);}
+.gc.tier3 .gc-tagline{color:var(--blush);}
+
+.gc-price-wrap{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  margin-top:24px;
+}
+.gc-price{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5vw,58px);
+  font-weight:900;
+  line-height:1;
+}
+.gc.tier1 .gc-price{color:var(--dark);}
+.gc.tier2 .gc-price{color:#fff;}
+.gc.tier3 .gc-price{color:var(--gold);}
+
+.gc-price-label{
+  font-size:12px;
+  letter-spacing:1px;
+  opacity:.6;
+}
+.gc.tier1 .gc-price-label{color:var(--dark);}
+.gc.tier2 .gc-price-label{color:#fff;}
+.gc.tier3 .gc-price-label{color:var(--blush);}
+
+.gc-who{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:14px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:6px 14px;
+  border-radius:2px;
+}
+.gc.tier1 .gc-who{background:rgba(123,29,29,.1);color:var(--burgundy);}
+.gc.tier2 .gc-who{background:rgba(255,255,255,.15);color:#fff;}
+.gc.tier3 .gc-who{background:rgba(200,146,74,.15);color:var(--gold);}
+
+/* card body */
+.gc-body{
+  background:#fff;
+  flex:1;
+  padding:28px 32px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.gc.tier3 .gc-body{background:#12060304;}
+.gc.tier3 .gc-body{background:rgba(26,10,8,.95);}
+
+.gc-includes-title{
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--rose);
+  margin-bottom:-8px;
+}
+.gc.tier3 .gc-includes-title{color:var(--gold);}
+
+.gc-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  flex:1;
+}
+.gc-list li{
+  font-size:14px;
+  line-height:1.5;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  color:rgba(26,10,8,.75);
+}
+.gc.tier3 .gc-list li{color:rgba(240,196,188,.75);}
+
+.gc-list li::before{
+  content:'';
+  width:20px;height:20px;
+  min-width:20px;
+  border-radius:50%;
+  background:var(--peach);
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%23D4625A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+}
+.gc.tier3 .gc-list li::before{
+  background-color:rgba(200,146,74,.15);
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%23C8924A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.gc-quote{
+  background:var(--peach);
+  border-left:3px solid var(--rose);
+  padding:14px 16px;
+  border-radius:0 3px 3px 0;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--burgundy);
+  line-height:1.7;
+}
+.gc.tier3 .gc-quote{
+  background:rgba(200,146,74,.08);
+  border-left-color:var(--gold);
+  color:var(--gold);
+}
+
+/* card footer */
+.gc-foot{
+  padding:16px 32px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-top:1px solid rgba(26,10,8,.06);
+}
+.gc.tier3 .gc-foot{
+  background:rgba(26,10,8,.95);
+  border-top:1px solid rgba(200,146,74,.1);
+}
+
+.gc-dur{
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(26,10,8,.35);
+}
+.gc.tier3 .gc-dur{color:rgba(240,196,188,.3);}
+
+.gc-chip{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:6px 14px;
+  border-radius:2px;
+  background:var(--peach);
+  color:var(--rose);
+  font-weight:500;
+}
+.gc.tier3 .gc-chip{background:rgba(200,146,74,.12);color:var(--gold);}
+
+/* middle card lift */
+.gc.tier2{
+  margin-top:-20px;
+  margin-bottom:-20px;
+  box-shadow:0 40px 80px rgba(0,0,0,.4);
+  z-index:5;
+}
+
+/* ── REGULAR PACKAGES ── */
+.regular-section{
+  background:var(--cream);
+  padding:100px 24px;
+  position:relative;
+}
+.regular-section::before{
+  content:'';
+  display:block;
+  position:absolute;
+  top:-60px;left:0;right:0;
+  height:60px;
+  background:var(--cream);
+  clip-path:polygon(0 100%,100% 0,100% 100%);
+}
+
+.regular-header{
+  text-align:center;
+  margin-bottom:60px;
+}
+.regular-header small{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--rose);
+}
+.regular-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,56px);
+  font-weight:700;
+  color:var(--dark);
+  margin-top:12px;
+  line-height:1.1;
+}
+.regular-header p{
+  margin-top:14px;
+  font-size:14px;
+  color:rgba(26,10,8,.5);
+  max-width:400px;
+  margin-left:auto;margin-right:auto;
+  line-height:1.9;
+}
+
+.reg-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.rc{
+  background:#fff;
+  border:1px solid rgba(212,98,90,.1);
+  border-radius:4px;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.rc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(123,29,29,.1);}
+
+.rc-top{height:6px;background:var(--rose);}
+.rc.rc-feat .rc-top{background:linear-gradient(90deg,var(--rose),var(--gold));}
+.rc.rc-prem .rc-top{background:var(--gold);}
+.rc.rc-ind .rc-top{background:#8A9E8C;}
+
+.rc-body{padding:28px 26px;flex:1;}
+.rc-icon{font-size:24px;margin-bottom:14px;display:block;}
+.rc-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;
+  color:var(--dark);
+}
+.rc-tag{
+  font-size:12px;font-style:italic;
+  font-family:'Playfair Display',serif;
+  color:var(--rose);margin-top:4px;
+}
+.rc-divider{width:24px;height:2px;background:rgba(212,98,90,.3);margin:16px 0;}
+.rc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.rc-list li{font-size:13px;color:rgba(26,10,8,.7);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.rc-list li::before{content:'✦';color:var(--rose);font-size:8px;margin-top:4px;flex-shrink:0;}
+.rc.rc-prem .rc-list li::before,.rc.rc-feat .rc-list li::before{color:var(--gold);}
+
+.rc-foot{
+  padding:18px 26px 24px;
+  border-top:1px solid rgba(212,98,90,.08);
+}
+.rc-meta{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(26,10,8,.35);margin-bottom:8px;}
+.rc-price{
+  font-family:'Playfair Display',serif;
+  font-size:34px;font-weight:700;
+  color:var(--dark);
+}
+.rc-price span{font-size:13px;font-family:'DM Sans',sans-serif;color:rgba(26,10,8,.45);font-weight:300;}
+.rc-note{font-size:12px;color:rgba(26,10,8,.35);margin-top:4px;}
+.rc-dur{
+  display:inline-block;margin-top:12px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--rose);background:rgba(212,98,90,.07);
+  padding:5px 12px;border-radius:2px;
+}
+.rc.rc-feat .rc-dur,.rc.rc-prem .rc-dur{color:var(--gold);background:rgba(200,146,74,.08);}
+
+/* featured badge */
+.rc-badge{
+  float:right;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  color:#fff;padding:5px 12px;border-radius:2px;margin-top:2px;
+}
+
+/* ── INFO + CTA ── */
+.info-strip{
+  background:var(--dark);
+  padding:70px 24px;
+  text-align:center;
+}
+.info-strip h3{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,4vw,38px);
+  font-weight:700;
+  color:var(--blush);
+  margin-bottom:40px;
+}
+.info-grid{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;
+  gap:28px 52px;
+  max-width:780px;margin:0 auto;
+}
+.info-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.info-item .ico{font-size:22px;}
+.info-item p{font-size:12px;color:rgba(240,196,188,.55);max-width:150px;line-height:1.7;letter-spacing:.3px;}
+
+.cta-final{
+  background:linear-gradient(135deg,var(--burgundy) 0%,var(--rose) 50%,#E07870 100%);
+  padding:90px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cta-final::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-final>*{position:relative;}
+.cta-final h3{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,64px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.05;
+}
+.cta-final h3 em{font-style:italic;font-weight:400;}
+.cta-final p{
+  margin-top:16px;
+  font-size:14px;
+  color:rgba(255,255,255,.7);
+  margin-bottom:40px;
+  letter-spacing:.5px;
+  line-height:1.9;
+}
+.cta-wpp{
+  display:inline-flex;
+  align-items:center;gap:12px;
+  background:#fff;
+  color:var(--burgundy);
+  padding:20px 52px;
+  border-radius:2px;
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  font-weight:500;
+  transition:background .25s,transform .25s,box-shadow .25s;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+.cta-wpp:hover{background:var(--peach);transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.3);}
+
+.urgency-tag{
+  display:inline-block;
+  margin-top:28px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+}
+.urgency-tag strong{color:#fff;}
+
+footer{
+  background:#0D0403;
+  padding:32px 24px;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(240,196,188,.2);
+}
+footer strong{color:rgba(240,196,188,.4);font-weight:400;}
+
+@media(max-width:640px){
+  .hero-stats{display:none;}
+  .gc.tier2{margin:0;}
+  .hero-title{font-size:clamp(52px,16vw,100px);}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-shape"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Espaço Handem · Dia das Mães 2026</div>
+    <h1 class="hero-title">
+      Ela deu<br>
+      <span class="accent">tudo por você.</span>
+      <span class="outline">Retribua</span>
+    </h1>
+    <p class="hero-desc">Experiências exclusivas para você presentear sua mãe com o carinho que ela merece.</p>
+    <div class="hero-actions">
+      <a href="https://sites.google.com/view/handemloja/in%C3%ADcio" target="_blank" class="btn-hot">🌷 Ver presentes</a>
+      <a href="https://wa.me/5521986153800" target="_blank" class="btn-outline">Falar pelo WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-badge">
+      <span class="num">3</span>
+      <span class="lbl">Pacotes exclusivos</span>
+    </div>
+    <div class="stat-badge">
+      <span class="num">R$189</span>
+      <span class="lbl">A partir de</span>
+    </div>
+    <div class="stat-badge">
+      <span class="num">⚡</span>
+      <span class="lbl">Vagas limitadas</span>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-cue">
+      <div class="scroll-cue-line"></div>
+      <span>Ver pacotes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GIFT PACKAGES ══ -->
+<section class="gift-section" id="presentes">
+  <div class="gift-header">
+    <div class="gift-tag">🌷 Exclusivo Dia das Mães · Edição Limitada</div>
+    <h2>Presentes que se tornarão<br><em>memórias inesquecíveis.</em></h2>
+    <p>Pensado para filhos que querem presentear de verdade — sem complicação, com emoção e custo-benefício real.</p>
+    <div class="countdown-bar">
+      <div class="countdown-dot"></div>
+      <strong>Vagas limitadas</strong> &nbsp;·&nbsp; Reserve agora para garantir a data
+    </div>
+    <div style="margin-top:24px;">
+      <a href="handem-loja.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(200,146,74,.15);border:1px solid rgba(200,146,74,.3);color:var(--gold);padding:12px 28px;border-radius:2px;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:background .2s;">
+        🛍️ &nbsp;Acrescente um mimo à experiência
+      </a>
+    </div>
+  </div>
+
+  <div class="gift-grid">
+
+    <!-- TIER 1 – BOM -->
+    <div class="gc tier1">
+      <div class="gc-band">
+        <div class="gc-num">01</div>
+        <div class="gc-badge">🌸 Mimo especial</div>
+        <div class="gc-name">Mimo da<br>Mamãe</div>
+        <div class="gc-tagline">Um momento só para ela descansar</div>
+        <div class="gc-price-wrap">
+          <div class="gc-price">R$189</div>
+        </div>
+        <div class="gc-price-label" style="margin-top:4px;font-size:12px;">Individual</div>
+        <div class="gc-who">👤 Só ela</div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-includes-title">O que inclui</div>
+        <ul class="gc-list">
+          <li>Escalda pés com reflexologia</li>
+          <li>Bebida de boas-vindas — chá ou suco</li>
+          <li>Cartão especial personalizado</li>
+        </ul>
+        <div class="gc-quote">"Para a mãe que nunca para — e que merecia ter parado antes."</div>
+      </div>
+      <div class="gc-foot">
+        <div class="gc-dur">⏱ ~1h30</div>
+      </div>
+    </div>
+
+    <!-- TIER 2 – MELHOR (destaque) -->
+    <div class="gc tier2">
+      <div class="gc-band">
+        <div class="gc-num">02</div>
+        <div class="gc-badge">⭐ Mais Escolhido</div>
+        <div class="gc-name">Tarde das<br>Duas</div>
+        <div class="gc-tagline">Mãe e filha — juntas, com calma</div>
+        <div class="gc-price-wrap">
+          <div class="gc-price">R$500</div>
+        </div>
+        <div class="gc-price-label" style="margin-top:4px;font-size:12px;">R$ 250 por pessoa · Mãe + filha</div>
+        <div class="gc-who">👥 2 pessoas</div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-includes-title">O que inclui</div>
+        <ul class="gc-list">
+          <li>Escalda pés com reflexologia para as duas</li>
+          <li>Hidromassagem compartilhada</li>
+          <li>Mini coffe break especial</li>
+          <li>Cartão personalizado de Dia das Mães</li>
+        </ul>
+        <div class="gc-quote">"O presente mais bonito é o tempo com ela."</div>
+      </div>
+      <div class="gc-foot">
+        <div class="gc-dur">⏱ ~2h30</div>
+      </div>
+    </div>
+
+    <!-- TIER 3 – ÓTIMO -->
+    <div class="gc tier3">
+      <div class="gc-band">
+        <div class="gc-num">03</div>
+        <div class="gc-badge">💎 Completo</div>
+        <div class="gc-name">Rainha por<br>um Dia</div>
+        <div class="gc-tagline">A experiência completa que ela merece</div>
+        <div class="gc-price-wrap">
+          <div class="gc-price">R$299</div>
+        </div>
+        <div class="gc-price-label" style="margin-top:4px;font-size:12px;">Individual · VIP</div>
+        <div class="gc-who">👑 Experiência VIP</div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-includes-title">O que inclui</div>
+        <ul class="gc-list">
+          <li>Escalda pés com pétalas e aromaterapia</li>
+          <li>Hidromassagem exclusiva</li>
+          <li>Massagem relaxante completa (40 min)</li>
+          <li>Café da tarde com doce artesanal</li>
+          <li>🎁 Mimo exclusivo Handem</li>
+          <li>Cartão premium personalizado</li>
+        </ul>
+        <div class="gc-quote">"Ela passou a vida inteira cuidando de todo mundo. Hoje é a vez dela."</div>
+      </div>
+      <div class="gc-foot">
+        <div class="gc-dur">⏱ ~3h</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ REGULAR PACKAGES ══ -->
+<section class="regular-section">
+  <div class="regular-header">
+    <small>Para grupos e amigas</small>
+    <h2>Nossos pacotes regulares</h2>
+    <p>Experiências em grupo disponíveis o ano todo — perfeitas para amigas e celebrações.</p>
+  </div>
+
+  <div class="reg-cards">
+
+    <div class="rc">
+      <div class="rc-top"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🌸</span>
+        <div class="rc-name">Spa Day Essencial</div>
+        <div class="rc-tag">Leve, acolhedor e sem complicação</div>
+        <div class="rc-divider"></div>
+        <ul class="rc-list">
+          <li>Escalda pés com ervas aromáticas</li>
+          <li>Hidromassagem liberada</li>
+          <li>Ambiente com música e aromaterapia</li>
+          <li>Bebida leve</li>
+          <li>Espaço para fotos</li>
+        </ul>
+      </div>
+      <div class="rc-foot">
+        <div class="rc-meta">Até 4 pessoas · Pessoa extra R$ 180</div>
+        <div class="rc-price">R$ 790 <span>/ grupo</span></div>
+        <div class="rc-note">≈ R$ 197 por pessoa</div>
+        <div class="rc-dur">⏱ ~3 horas</div>
+      </div>
+    </div>
+
+    <div class="rc rc-feat">
+      <div class="rc-top"></div>
+      <div class="rc-body">
+        <span class="rc-icon">✨</span>
+        <div class="rc-badge">⭐ Mais Escolhido</div>
+        <div class="rc-name">Spa Day Experience</div>
+        <div class="rc-tag">Cuidado e celebração em equilíbrio</div>
+        <div class="rc-divider"></div>
+        <ul class="rc-list">
+          <li>Escalda pés relaxante</li>
+          <li>Hidromassagem liberada</li>
+          <li>Massagem relaxante (20 min por pessoa)</li>
+          <li>🍾 1 garrafa de espumante</li>
+          <li>Tábua de petiscos</li>
+          <li>Espaço para fotos</li>
+        </ul>
+      </div>
+      <div class="rc-foot">
+        <div class="rc-meta">Até 4 pessoas · Pessoa extra R$ 260</div>
+        <div class="rc-price">R$ 1.190 <span>/ grupo</span></div>
+        <div class="rc-note">≈ R$ 297 por pessoa</div>
+        <div class="rc-dur">⏱ ~4 horas</div>
+      </div>
+    </div>
+
+    <div class="rc rc-prem">
+      <div class="rc-top"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👑</span>
+        <div class="rc-name">Spa Premium</div>
+        <div class="rc-tag">Um dia inteiro de autocuidado</div>
+        <div class="rc-divider"></div>
+        <ul class="rc-list">
+          <li>Tudo do Experience +</li>
+          <li>Esfoliação corporal</li>
+          <li>Banho de espuma na hidromassagem</li>
+          <li>Massagem relaxante (30 min por pessoa)</li>
+          <li>Café especial</li>
+          <li>🎁 Mimo exclusivo Handem</li>
+        </ul>
+      </div>
+      <div class="rc-foot">
+        <div class="rc-meta">Até 4 pessoas · Pessoa extra R$ 390</div>
+        <div class="rc-price">R$ 1.790 <span>/ grupo</span></div>
+        <div class="rc-note">≈ R$ 447 por pessoa</div>
+        <div class="rc-dur">⏱ ~5–6 horas</div>
+      </div>
+    </div>
+
+    <div class="rc rc-ind">
+      <div class="rc-top"></div>
+      <div class="rc-body">
+        <span class="rc-icon">💝</span>
+        <div class="rc-name">Experiência Individual</div>
+        <div class="rc-tag">Um presente certeiro — só para ela</div>
+        <div class="rc-divider"></div>
+        <ul class="rc-list">
+          <li>Massagem relaxante</li>
+          <li>Hidromassagem</li>
+          <li>Café especial</li>
+          <li>Ambiente acolhedor e personalizado</li>
+          <li>Voucher impresso para presentear</li>
+        </ul>
+      </div>
+      <div class="rc-foot">
+        <div class="rc-meta">1 pessoa · Presente especial</div>
+        <div class="rc-price">R$ 400</div>
+        <div class="rc-note">O presente que ela vai usar de verdade</div>
+        <div class="rc-dur">⏱ ~2–3 horas</div>
+      </div>
+    </div>
+
+    <div class="rc" style="border-color:rgba(200,146,74,.2);">
+      <div class="rc-top" style="background:linear-gradient(90deg,var(--gold),#E8B06A);"></div>
+      <div class="rc-body">
+        <span class="rc-icon">💄</span>
+        <div class="rc-name">Autoestima</div>
+        <div class="rc-tag">Cuidado, beleza e memória afetiva</div>
+        <div class="rc-divider" style="background:rgba(200,146,74,.4);"></div>
+        <ul class="rc-list">
+          <li>Massagem relaxante</li>
+          <li>Maquiagem express</li>
+          <li>Mini sessão de fotos com edição de 8 fotos</li>
+          <li>Mini coffe break</li>
+        </ul>
+      </div>
+      <div class="rc-foot">
+        <div class="rc-meta">Por pessoa · Pacote mãe e filha disponível</div>
+        <div class="rc-price" style="color:var(--gold);">R$ 350 <span>/ pessoa</span></div>
+        <div class="rc-note">Pacote mãe e filha sob consulta</div>
+        <div class="rc-dur" style="color:var(--gold);background:rgba(200,146,74,.08);">⏱ ~2h30 – 3h por pessoa</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ INFO ══ -->
+<div class="info-strip">
+  <h3>Antes de reservar:</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="ico">📅</span><p>Atendimentos com horário agendado</p></div>
+    <div class="info-item"><span class="ico">🔒</span><p>Vagas limitadas — reserve com antecedência</p></div>
+    <div class="info-item"><span class="ico">🥂</span><p>Não é permitido trazer bebidas externas</p></div>
+    <div class="info-item"><span class="ico">✉️</span><p>Adicionais disponíveis sob consulta</p></div>
+  </div>
+</div>
+
+<!-- ══ CTA FINAL ══ -->
+<div class="cta-final" id="contato">
+  <h3>O presente que ela merece.<br><em>Seja parte disso.</em></h3>
+  <p>Vagas limitadas. Garanta já o seu momento — reserve agora para o Dia das Mães.</p>
+  <a href="https://wa.me/5521986153800" class="cta-wpp" target="_blank">
+    💬 &nbsp;Reservar pelo WhatsApp
+  </a>
+  <div class="urgency-tag">⚡ <strong>Últimas vagas</strong> disponíveis para a data</div>
+</div>
+
+<footer>
+  <strong>Espaço Handem</strong> &nbsp;·&nbsp; Dia das Mães 2026
+</footer>
+
+</body>
+</html>
